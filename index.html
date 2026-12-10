@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Semakan Nombor Meja | Malam Apresiasi 2026</title>
+<style>
+@font-face {
+  font-family: "Aceme Regular";
+  src: url("Aceme-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+ --black:#080808; --panel:#11110f; --gold:#d8b45c; --gold-light:#f6e4a8;
+ --gold-dim:#8e7137; --text:#f7f3e8; --muted:#b7ad98; --line:#594825;
+}
+*{box-sizing:border-box}
+body{
+ margin:0; min-height:100vh; color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ background:
+   radial-gradient(ellipse at 12% 18%,rgba(210,171,78,.13),transparent 28%),
+   radial-gradient(ellipse at 88% 72%,rgba(210,171,78,.10),transparent 30%),
+   radial-gradient(circle at 50% 0%,rgba(255,224,150,.08),transparent 35%),
+   linear-gradient(145deg,#050505,#11100d 52%,#050505);
+ position:relative; overflow-x:hidden;
+}
+body:before,body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+}
+body:before{
+ opacity:.5;background-image:
+ radial-gradient(1.5px 1.5px at 8% 18%,#f8e4a4 50%,transparent 100%),
+ radial-gradient(1px 1px at 23% 72%,#d8b45c 50%,transparent 100%),
+ radial-gradient(2px 2px at 78% 22%,#f6e4a8 50%,transparent 100%),
+ radial-gradient(1px 1px at 91% 58%,#d8b45c 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 65% 88%,#f6e4a8 50%,transparent 100%),
+ radial-gradient(1px 1px at 42% 35%,#d8b45c 50%,transparent 100%);
+ animation:twinkle 4s ease-in-out infinite alternate;
+}
+body:after{
+ opacity:.16;background:repeating-linear-gradient(125deg,transparent 0 90px,rgba(216,180,92,.10) 91px,transparent 93px 180px);
+}
+@keyframes twinkle{from{opacity:.22}to{opacity:.65}}
+main,footer{position:relative;z-index:1}
+header{text-align:center;padding:48px 18px 58px;position:relative}
+header:after{content:"";display:block;width:110px;height:1px;margin:25px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.eyebrow,.main-title,.subtitle{font-family:"Aceme Regular",Georgia,serif;font-weight:400}
+.eyebrow{font-size:clamp(19px,4vw,25px);letter-spacing:2px;color:var(--gold-light);margin:0 0 12px}
+.main-title{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:0;color:#f5e4b4;text-shadow:0 0 18px rgba(216,180,92,.23)}
+.subtitle{font-size:clamp(17px,3.8vw,24px);color:#d4bd82;margin:12px 0 0;letter-spacing:.5px}
+main{max-width:640px;margin:-26px auto 44px;padding:0 16px}
+.panel{background:linear-gradient(145deg,rgba(24,23,19,.97),rgba(10,10,9,.98));border:1px solid rgba(216,180,92,.48);border-radius:18px;padding:24px;box-shadow:0 16px 55px rgba(0,0,0,.55),inset 0 0 24px rgba(216,180,92,.035);}
+label{display:block;font-weight:700;font-size:14px;color:var(--gold-light);letter-spacing:.5px;margin-bottom:10px}
+input{width:100%;padding:16px 15px;border:1px solid #756039;border-radius:10px;background:#080807;color:#fff6dc;font-size:18px;outline:none;}
+input::placeholder{color:#a99b7b;opacity:1}
+input:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(216,180,92,.14)}
+button{width:100%;margin-top:14px;padding:16px;border:1px solid #f0d68f;border-radius:10px;background:linear-gradient(110deg,#8e6c2e,#d8b45c 48%,#9d7938);color:#100e08;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 5px 20px rgba(216,180,92,.15)}
+button:active{transform:scale(.99)}
+.hint{font-size:12px;color:var(--muted);margin:11px 2px 0;line-height:1.55}
+#result{margin-top:19px}
+.summary{font-size:13px;color:var(--muted);margin:0 0 12px}
+.table-card{border:1px solid rgba(216,180,92,.38);border-radius:12px;overflow:hidden;margin:12px 0;background:rgba(7,7,6,.75)}
+.table-title{background:linear-gradient(90deg,#302617,#4b3a1e,#302617);color:#f6e4a8;padding:13px 15px;font-size:18px;font-weight:800;letter-spacing:.6px}
+.person{padding:12px 15px;border-top:1px solid rgba(216,180,92,.16);display:flex;gap:12px;align-items:flex-start}
+.person .num{color:#b59a5c;font-size:12px;min-width:22px;padding-top:2px}
+.person .name{font-size:14px;font-weight:600;line-height:1.45;color:#f4efe2}
+.person .searched{font-size:11px;color:#bda66d;margin-top:4px}
+.empty{background:#211b10;border:1px solid #8e7137;color:#f2d99c;padding:16px;border-radius:10px;line-height:1.5}
+footer{text-align:center;color:#8f846d;font-size:11px;padding:0 18px 28px}
+@media(min-width:600px){.panel{padding:30px}}
+</style>
+</head>
+<body>
+<header>
+ <p class="eyebrow">Malam Apresiasi</p>
+ <h1 class="main-title">Semakan Nombor Meja</h1>
+ <p class="subtitle">Stesen-stesen Janakuasa Sungai Perak 2026</p>
+</header>
+<main>
+ <section class="panel">
+  <label for="employee">STAFF NUMBER</label>
+  <input id="employee" type="text" inputmode="numeric" autocomplete="off" placeholder="Staff Number" maxlength="20" aria-label="Staff Number">
+  <button type="button" onclick="checkNumber()">SEMAK NOMBOR MEJA</button>
+  <p class="hint">Masukkan Staff Number seperti yang tertera dalam rekod. Jika nombor yang sama didaftarkan di beberapa meja, semua meja berkaitan akan dipaparkan.</p>
+  <div id="result" aria-live="polite"></div>
+ </section>
+</main>
+<footer>Data semakan berdasarkan senarai nombor meja yang dibekalkan oleh pihak penganjur.</footer>
+<script>
+const records = [{"meja":"MEJA 1","nama":"MOHD YAZID BIN ABDUL MAJID","no":"10091780"},{"meja":"MEJA 1","nama":"MUHAMMAD HARIZ BIN MOHD RAZI","no":"96000522"},{"meja":"MEJA 1","nama":"MUHAMMAD AZRI FARHAN BIN MD YUNUS","no":"96000793"},{"meja":"MEJA 2","nama":"MUHAMMAD FARHAN BIN FUAD","no":"10090619"},{"meja":"MEJA 2","nama":"MASDI BIN MOHD LUTFI","no":"10076539"},{"meja":"MEJA 3","nama":"AZMAN BIN MOHD YUSUFF","no":"96000071"},{"meja":"MEJA 3","nama":"MOHD SHUKRI AIZAT BIN SULONG","no":"96000086"},{"meja":"MEJA 3","nama":"MOHAMAD TAUFIQ BIN MAHTIAR","no":"96000072"},{"meja":"MEJA 3","nama":"MOHD NAZRI BIN ABU BAKAR","no":"10071693"},{"meja":"MEJA 3","nama":"ENA HAISHA BINTI NAZARUDDIN","no":"10060194"},{"meja":"MEJA 3","nama":"MOHD MALIKI MOHD SAID","no":"10073292"},{"meja":"MEJA 4","nama":"IMANUDDIN BIN KAMARUDDIN","no":"96000281"},{"meja":"MEJA 4","nama":"THILESH KUMAR A/L OTHAYA KUMAR","no":"10096905"},{"meja":"MEJA 4","nama":"ABDUL MU'IZ BIN MOHD NADZARI","no":"96000671"},{"meja":"MEJA 4","nama":"SHAFAROL HAFIZ BIN OMAR ARBAI","no":"10084827"},{"meja":"MEJA 4","nama":"MOHAMAD FIKRI BIN ZAMBERI","no":"96000396"},{"meja":"MEJA 4","nama":"NOOR SHUKRY BIN ABU HASSAN","no":"10097169"},{"meja":"MEJA 5","nama":"MUHAMMAD SYAFIQ BIN ROSLI","no":"10091718"},{"meja":"MEJA 5","nama":"MOHD HASMI FADHLI BIN MOHD KHASIMI","no":"10091867"},{"meja":"MEJA 5","nama":"MUHAMMAD MUSTAQIM BIN MOHAMAD SHOKRI","no":"96000523"},{"meja":"MEJA 5","nama":"FAZLI BIN MOHD HASHIM","no":"10091872"},{"meja":"MEJA 5","nama":"AHMAD NAZLI BIN BIDIN","no":"10084688"},{"meja":"MEJA 5","nama":"YUSOF BIN MOHD RUSLY","no":"10074685"},{"meja":"MEJA 5","nama":"ZAMZURIMI BIN SUDIN","no":"10076473"},{"meja":"MEJA 5","nama":"MUHAMAD AMIN BIN MD NOR","no":"10094612"},{"meja":"MEJA 5","nama":"MUHAMMAD AIZAD BIN AZIZ","no":"96000524"},{"meja":"MEJA 5","nama":"MUHAMMAD ALIF HAIKAL BIN ANUAR","no":"96000818"},{"meja":"MEJA 6","nama":"AHMAD RIDHWAN BIN MAT YAMIN","no":"10094828"},{"meja":"MEJA 6","nama":"MOHD ROSDI BIN MOHAMAD ZIN","no":"10073293"},{"meja":"MEJA 7","nama":"AHMAD AIMAN BIN MUHAMAD ISMAIL","no":"10102471"},{"meja":"MEJA 7","nama":"AMIERUL HAZIEM BIN AZHARI","no":"96000389"},{"meja":"MEJA 7","nama":"ILHAM BIN SYUKRI","no":"96000467"},{"meja":"MEJA 7","nama":"MUHAMMAD SAIFUL LIZAM BIN AB GAZALI","no":"96000060"},{"meja":"MEJA 7","nama":"VIVEKANANTHA A/L VARATHARAJ","no":"96000002"},{"meja":"MEJA 7","nama":"MOHD FADZIL BIN MOHD IDRIS","no":"10077418"},{"meja":"MEJA 7","nama":"MUHAMMAD SYAMSUL IDZWAN BIN MOHAMAD YUSRI","no":"96000479"},{"meja":"MEJA 7","nama":"GU'RYAL SINGH RANDHAWA","no":"10103532"},{"meja":"MEJA 7","nama":"ZULKIPLI BIN MEHAT","no":"10025506"},{"meja":"MEJA 7","nama":"SHEIK AMMAR BIN SHEIK AZHAR","no":"96000581"},{"meja":"MEJA 8","nama":"C WAN MOHD SHAMSUL BAHARI","no":"10084571"},{"meja":"MEJA 8","nama":"MUHAMMAD TAUFIQ BIN HESHAMUDIN","no":"10092736"},{"meja":"MEJA 9","nama":"MOHD NASANUDIN BIN MOHD ZAID","no":"10089309"},{"meja":"MEJA 9","nama":"MAT NASIR BIN ABDUL RAHMAN","no":"10074220"},{"meja":"MEJA 9","nama":"MUHAMMAD IKMAL BIN ABD WAHAB","no":"96000598"},{"meja":"MEJA 9","nama":"WAN MOHD AKRAM BIN WAN SHUKRI","no":"91500180"},{"meja":"MEJA 9","nama":"MOHD ZAKI BIN MOHD ASRI","no":"91500254"},{"meja":"MEJA 9","nama":"NIK MOHD AZRUL ISMAIL","no":"10086907"},{"meja":"MEJA 9","nama":"MOHD ZAIHAN BIN ABDUL MANAF","no":"10093303"},{"meja":"MEJA 9","nama":"MOHAMAD TARMIZI BIN RAMLEE","no":"10090475"},{"meja":"MEJA 9","nama":"MOHD MAZELAM BIN MD NAWI","no":"91500009"},{"meja":"MEJA 9","nama":"MOHD JUHAIRY BIN MANSOR","no":"10093337"},{"meja":"MEJA 10","nama":"MOHD SALMAN BIN GHAZALI","no":"10086116"},{"meja":"MEJA 10","nama":"MUHAMAD AZIZI BIN AB RAHMAN","no":"10074979"},{"meja":"MEJA 10","nama":"MOHD EZAMI BIN ABD AZIZ","no":"10073301"},{"meja":"MEJA 11","nama":"AHMAD MUSTAQIM BIN MOHAMAD NOR","no":"10092523"},{"meja":"MEJA 11","nama":"MOHD SAIFUL BIN MAHAYUDIN","no":"10092598"},{"meja":"MEJA 12","nama":"CHE SYAIDILY YUSLIME BIN CHE YUSOFF","no":"10074881"},{"meja":"MEJA 12","nama":"MOHD ANDYKA BIN EPENDI","no":"96000688"},{"meja":"MEJA 13","nama":"MOHD SYAHRIN BIN AHMAD NIZAM","no":"10093289"},{"meja":"MEJA 13","nama":"AHMAD RIDHUAN BIN MOHAMAD","no":"10083359"},{"meja":"MEJA 13","nama":"MOHD HAIZOOL BIN MOHAMAD","no":"10075439"},{"meja":"MEJA 14","nama":"WIFE HASBIBULLAH","no":"10090268"},{"meja":"MEJA 14","nama":"ANAK 1","no":"10090268"},{"meja":"MEJA 14","nama":"ANAK 2","no":"10090268"},{"meja":"MEJA 14","nama":"ANAK 3","no":"10090268"},{"meja":"MEJA 14","nama":"MUHAMMAD RIDHWAN BIN NOORDIN","no":"10096460"},{"meja":"MEJA 14","nama":"WIFE","no":"10096460"},{"meja":"MEJA 14","nama":"ANAK 1","no":"10096460"},{"meja":"MEJA 14","nama":"ANAK 2","no":"10096460"},{"meja":"MEJA 14","nama":"AHMAD FAISHAL BIN AHMAD RAZALI","no":"10094592"},{"meja":"MEJA 14","nama":"MOHD FIRDAUS BIN MAT","no":"10088660"},{"meja":"MEJA 15","nama":"ASRI BIN ARIFFIN","no":"10085253"},{"meja":"MEJA 15","nama":"RAMZAN BIN RAMLY","no":"96000084"},{"meja":"MEJA 15","nama":"MUHAMMAD AIDIL BIN YUSMAN","no":"96000693"},{"meja":"MEJA 16","nama":"RIDWAN BIN SHAARIP","no":"91500265"},{"meja":"MEJA 16","nama":"MUHAMMAD RISUHA BIN MUSTAZA","no":"96000525"},{"meja":"MEJA 17","nama":"WIFE PGM","no":"10025440"},{"meja":"MEJA 17","nama":"ANAK 1","no":"10025440"},{"meja":"MEJA 17","nama":"ANAK 2","no":"10025440"},{"meja":"MEJA 17","nama":"ANAK 3","no":"10025440"},{"meja":"MEJA 17","nama":"ANAK 4","no":"10025440"},{"meja":"MEJA 17","nama":"ANAK 5","no":"10025440"},{"meja":"MEJA 17","nama":"WIFE HJ AERWAN","no":"10072829"},{"meja":"MEJA 17","nama":"WIFE NAZIM","no":"10082048"},{"meja":"MEJA 17","nama":"AZIZI BIN LOMAN","no":"10072269"},{"meja":"MEJA 17","nama":"WIFE","no":"10072269"},{"meja":"MEJA 18","nama":"MUHAMMAD FAIRUZ BIN SALLAHUDDIN","no":"10084974"},{"meja":"MEJA 18","nama":"MUHAMAD MUNER BIN HAMDZAH","no":"10087972"},{"meja":"MEJA 18","nama":"AZWAN RASHID BIN AHMAD","no":"10097046"},{"meja":"MEJA 18","nama":"MOHD NURFAIZ BIN ROMLAN ROS","no":"10083972"},{"meja":"MEJA 18","nama":"MUHAMMAD HAKIMIE BIN OSMAN","no":"96000691"},{"meja":"MEJA 18","nama":"MUHAMMAD ZULHAIRI BIN MOHD ZAINI","no":"96000520"},{"meja":"MEJA 19","nama":"MOHAMAD HAMIZI BIN ABDUL HAMID","no":"10089548"},{"meja":"MEJA 19","nama":"MOHD RIDZUAN BIN MOHD GHANI","no":"10091778"},{"meja":"MEJA 19","nama":"MUHAMAD HAFIZ BIN MUHAMAD","no":"10090716"},{"meja":"MEJA 20","nama":"MOHAMMAD ZAHIR BIN ISMAIL","no":"10025283"},{"meja":"MEJA 20","nama":"RASIDI BIN YAMIN","no":"10025440"},{"meja":"MEJA 20","nama":"HASBIBULLAH BIN OMAR","no":"10090268"},{"meja":"MEJA 20","nama":"SHAZARM BIN MUHAMMAD ZAIN","no":"10025535"},{"meja":"MEJA 20","nama":"MOHD NAZIM BIN MOHD SABRI","no":"10082048"},{"meja":"MEJA 20","nama":"MOHD NASRON BIN EMBONG","no":"10028581"},{"meja":"MEJA 20","nama":"AERWAN BIN ARIFIN","no":"10072829"},{"meja":"MEJA 20","nama":"MOHD RENDALL IZAROSHAHMI BIN MOHD AZMI","no":"91500435"},{"meja":"MEJA 22","nama":"MUHAMMAD NASARUDDIN BIN IBRAHIM","no":"10093874"},{"meja":"MEJA 22","nama":"MUHAMAD ADIB BIN SAHIDAN","no":"91500683"},{"meja":"MEJA 23","nama":"AHMAD TIRMIZI BIN MAHMUD","no":"10089518"},{"meja":"MEJA 23","nama":"RIZWAN BIN ABDUL KADIR","no":"10077430"},{"meja":"MEJA 24","nama":"CHE ABD SHUKUR BIN ALI","no":"10075822"},{"meja":"MEJA 24","nama":"SYAMSUL AZHAR BIN SAPIAN","no":"10087360"},{"meja":"MEJA 25","nama":"ABDUL LATIF BIN BASHARUDIN","no":"10101421"},{"meja":"MEJA 25","nama":"MOHD KHAR BIN RAMLI","no":"10076307"},{"meja":"MEJA 25","nama":"MOHAMMAD ZAID BIN ABD KADIR","no":"96000073"},{"meja":"MEJA 26","nama":"WAN MOHD FUAD BIN WAN SULAIMAN","no":"10028743"},{"meja":"MEJA 26","nama":"NIK MOHD ZAINURE BIN DIN","no":"10084244"},{"meja":"MEJA 27","nama":"ABDUL RAZIF BIN ABDURAHIM","no":"10074883"},{"meja":"MEJA 27","nama":"MUHAMMAD AMZAR BIN MOHD SHARIF","no":"10097611"},{"meja":"MEJA 27","nama":"MUHAMAD RAZIF BIN RAHIM","no":"10087971"},{"meja":"MEJA 29","nama":"MUHAMMAD NADZIM BIN MOHD NIZAM","no":"96000077"},{"meja":"MEJA 29","nama":"HISYAM BIN ABDUL MANAN","no":"96000533"},{"meja":"MEJA 29","nama":"MOHD RAZIF BIN ABD HALIM","no":"10089817"},{"meja":"MEJA 29","nama":"MOHAMAD NIZAM B CHE MAN","no":"10070186"},{"meja":"MEJA 28","nama":"MUHAMAD ROSTOM BIN TOLHA","no":"10076470"},{"meja":"MEJA 28","nama":"MOHAMMAD KHAIRUL ZUHAILI BIN BDRUHISAM","no":"10092022"},{"meja":"MEJA 30","nama":"MOHD REDUWAN BIN SAUFIAN","no":"10081909"},{"meja":"MEJA 30","nama":"MOHD NUKMAN BIN SAMSUDIN","no":"10095430"},{"meja":"MEJA 31","nama":"MOHD RIZAL EZRI BIN RAJALI","no":"10081484"},{"meja":"MEJA 31","nama":"MUHAMMAD ASHRAF BIN MUDA","no":"96000434"},{"meja":"MEJA 32","nama":"MOHD FAUZI BIN ALI","no":"10092197"},{"meja":"MEJA 32","nama":"MOHD RIDWAN BIN MOHAMAD","no":"10091917"},{"meja":"MEJA 32","nama":"NUR ALIFF BIN IBRAHIM","no":"96000813"},{"meja":"MEJA 33","nama":"MOHAMAD NARHAFIZ BIN MOHD NADZERI","no":"10094023"},{"meja":"MEJA 33","nama":"MOHAMAD ABU DZAR BIN ABDUL RAZAK","no":"10094641"},{"meja":"MEJA 33","nama":"HAFIS ASWAT BIN CHE NAYAN","no":"10077436"},{"meja":"MEJA 33","nama":"NUR MAHERAN ASMAH BINTI AHMAD MUSLIM","no":"96000737"},{"meja":"MEJA 34","nama":"MOHD AZAHARI BIN AMINUDIN","no":"10086538"},{"meja":"MEJA 34","nama":"MUHAMMAD HARIS HAFIZ BIN HAMZAH","no":"96000279"},{"meja":"MEJA 35","nama":"ABDUL HAKIM BIN SAMSUDIN","no":"10105942"},{"meja":"MEJA 35","nama":"MUHAMMAD FIRDAUS BIN MOHD NOORIZA","no":"96000760"},{"meja":"MEJA 35","nama":"MOHAMAD ADNIE BIN ADAM","no":"10101440"},{"meja":"MEJA 36","nama":"MOHD SAPAWI BIN SULAIMAN","no":"10073582"},{"meja":"MEJA 36","nama":"MAZENI BINTI UDIN","no":"10073433"},{"meja":"MEJA 36","nama":"MOHD FIRDAUS BIN MAT","no":"10088660"},{"meja":"MEJA 36","nama":"MOHD AMIR BIN BRAHIM","no":"10089884"},{"meja":"MEJA 36","nama":"MOHAMAD FIKKRY BIN MOHD PAUZI","no":"96000513"},{"meja":"MEJA 37","nama":"MOHAMAD AMIN BIN MOHD YUSOP","no":"91000222"},{"meja":"MEJA 37","nama":"MOHD KHAIRUDIN BIN SAID","no":"10082992"},{"meja":"MEJA 38","nama":"SYARIFAH BINTI MOHAMED NORANI","no":"10073837"},{"meja":"MEJA 38","nama":"RIS MALIZA BINTI MD REJAB","no":"10087407"},{"meja":"MEJA 39","nama":"MUHAMMAD FADZLI BIN MOHD ROSLY","no":"10076470"},{"meja":"MEJA 39","nama":"MOHD SHARIFUL RAFIQ BIN ABD RAZAK","no":"10077033"},{"meja":"MEJA 40","nama":"MOHD SUKRIA BIN ABDULLAH @ YUNUS","no":"10089252"},{"meja":"MEJA 40","nama":"MOHD KHAIRO HASLAN BIN CHE YUSOFF","no":"10094782"},{"meja":"MEJA 41","nama":"MOHD HUZAIRY BIN YAHAYA","no":"10090824"},{"meja":"MEJA 41","nama":"MUHAMMAD FIDA'IY BIN NADZRI","no":"10096693"},{"meja":"MEJA 42","nama":"IMRAN HAKIM BIN BAHMAN","no":"96000781"},{"meja":"MEJA 42","nama":"FARA ZUL IKMAL BIN JAFFAR","no":"96000241"},{"meja":"MEJA 42","nama":"MUHAMMAD SALIMI BIN AHMAD","no":"10075429"},{"meja":"MEJA 42","nama":"MUHAMMAD HAZIM AIMAN BIN FUAD","no":"96000530"},{"meja":"MEJA 42","nama":"SAIFULDEEN BIN SOBRI","no":"10094713"},{"meja":"MEJA 42","nama":"MUHAMMAD FARID BIN JAFRE","no":"10097059"},{"meja":"MEJA 43","nama":"NORHISHAM BIN MUSTAPHA","no":"10096314"},{"meja":"MEJA 43","nama":"MUHAMAD NORSAHARIZAT BIN NOR HISHAM","no":"10077331"},{"meja":"MEJA 44","nama":"AIZUL ANUAR BIN ZUBIR","no":"10077473"},{"meja":"MEJA 44","nama":"MOHD SAMSON BIN NOR","no":"10091408"},{"meja":"MEJA AJK","nama":"MUHAMMAD AFIQ AZFAR BIN ZAMZURI","no":"96000537"},{"meja":"MEJA AJK","nama":"AIMAN FIRDAUS BIN FADZILLAH","no":"10098706"},{"meja":"MEJA AJK","nama":"YOGESWARAN A/L ANBU SELVAN","no":"10094004"},{"meja":"MEJA AJK","nama":"BADRUL AMIN BIN NORDDIN","no":"10105535"},{"meja":"MEJA AJK","nama":"MOHD ZAIDI BIN MUSTAPHA","no":"10095774"},{"meja":"MEJA AJK","nama":"NOOR MOHD ISMADI BIN SAIDIN @ MUSTAFFA","no":"10106194"},{"meja":"MEJA AJK","nama":"MUHAMMAD SALIHIN BIN MOHD SOFAR","no":"10105936"},{"meja":"MEJA AJK","nama":"MOHAMMAD FAHIM BIN MOHD KASSIM","no":"10104561"}];
+function checkNumber(){
+ const value=document.getElementById('employee').value.trim().replace(/\s+/g,'');
+ const out=document.getElementById('result');
+ if(!value){out.innerHTML='<div class="empty">Sila masukkan Staff Number terlebih dahulu.</div>';return;}
+ const found=records.filter(x=>x.no===value);
+ if(!found.length){out.innerHTML='<div class="empty"><b>Rekod tidak dijumpai.</b><br>Sila semak semula Staff Number atau hubungi urus setia.</div>';return;}
+ const grouped={};
+ found.forEach(x=>{(grouped[x.meja]??=[]).push(x)});
+ const mejaKeys=Object.keys(grouped).sort((a,b)=>Number(a.replace(/\D/g,''))-Number(b.replace(/\D/g,'')));
+ let resultHtml='<p class="summary">Rekod dijumpai: <b>'+found.length+'</b> nama di <b>'+mejaKeys.length+'</b> meja.</p>';
+ mejaKeys.forEach(meja=>{
+  resultHtml+='<div class="table-card"><div class="table-title">'+escapeHtml(meja)+'</div>';
+  grouped[meja].forEach((x,i)=>{
+   resultHtml+='<div class="person"><span class="num">'+(i+1)+'.</span><div><div class="name">'+escapeHtml(x.nama)+'</div><div class="searched">STAFF NUMBER: '+escapeHtml(x.no)+'</div></div></div>';
+  });
+  resultHtml+='</div>';
+ });
+ out.innerHTML=resultHtml;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('employee').addEventListener('keydown',e=>{if(e.key==='Enter')checkNumber();});
+</script>
+</body>
+</html>
